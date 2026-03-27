@@ -3,6 +3,11 @@ import numpy as np
 from feature_extraction import extract_hsv_features, extract_lbp_features, extract_combined_features
 
 # --- 1. Choose a real image from your dataset ---
+import os
+from config import BASE_DATASET_DIR
+
+# --- 1. Choose a real image from your dataset ---
+# This automatically creates: D:\RipenX\mango_dataset\mango_data\train\ripe\327(4).jpg
 IMAGE_PATH = BASE_DATASET_DIR
 def main():
     print(f"Loading image from: {IMAGE_PATH}\n")

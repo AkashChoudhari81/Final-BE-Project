@@ -7,17 +7,12 @@ import joblib
 # Import your custom feature extractor
 from feature_extraction import extract_combined_features
 
-import os
-from config import BASE_DATASET_DIR
-
 # --- Configuration & Inputs ---
-# Change the subfolder/image name here to test different mangoes
-TEST_IMAGE_PATH = os.path.join(BASE_DATASET_DIR, r"D:\RipenX\mango_dataset\test3.jpeg") 
-ENVIRONMENT_TEMP = 31.5   
-ENVIRONMENT_HUMIDITY = 70
-# Model Paths
-CNN_MODEL_PATH = "mango_ripeness_mobilenetv2.keras"
-RF_MODEL_PATH = "random_forest_harvest.joblib"
+# Use the exact absolute path to your test image here
+TEST_IMAGE_PATH = r"D:\RipenX\mango_dataset\test3.jpeg" 
+
+ENVIRONMENT_TEMP = 35   
+ENVIRONMENT_HUMIDITY = 50
 
 # Model Paths
 CNN_MODEL_PATH = "mango_ripeness_mobilenetv2.keras"
@@ -57,8 +52,11 @@ def predict_mango_system(image_path, temp, humidity):
         print("❌ Error: Could not load the image. Please check the TEST_IMAGE_PATH.")
         return
         
-    # Resize to the shape MobileNetV2 expects (224x224)
-    img_resized = cv2.resize(image, (224, 224))
+    # 🌟 THE FIX: Convert OpenCV's BGR format to TensorFlow's RGB format
+    image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        
+    # Resize the RGB image to the shape MobileNetV2 expects (224x224)
+    img_resized = cv2.resize(image_rgb, (224, 224))
     # Expand dimensions from (224, 224, 3) to (1, 224, 224, 3) to simulate a batch
     img_batch = np.expand_dims(img_resized, axis=0)
 
@@ -76,6 +74,7 @@ def predict_mango_system(image_path, temp, humidity):
 
     # --- Step B: Feature Extraction (HSV & LBP) ---
     print("[4/4] Extracting texture and color features...")
+    # Notice we pass the image_path here, so the feature extractor loads its own BGR version
     texture_color_features = extract_combined_features(image_path)
     
     if texture_color_features is None:

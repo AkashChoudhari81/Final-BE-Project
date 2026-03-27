@@ -1,1 +1,1 @@
-BASE_DATASET_DIR = r"D:\RipenX\mango_dataset\test3.jpeg"
+BASE_DATASET_DIR = r"D:\RipenX\mango_dataset\test5.jpeg"
